@@ -1,5 +1,5 @@
-import Radical
 import International_System_of_Units
+import Radical
 import Rational
 import Testing
 

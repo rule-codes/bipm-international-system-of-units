@@ -1,5 +1,4 @@
 import Radical
-
 internal import Rational
 
 extension BIPM.SI.Value {

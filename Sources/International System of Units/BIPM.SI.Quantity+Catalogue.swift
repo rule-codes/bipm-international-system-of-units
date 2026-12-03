@@ -59,7 +59,10 @@ extension BIPM.SI.Quantity {
     public static let irradiance = Self(name: "irradiance", unit: BIPM.SI.Unit.Name.watt.expression / BIPM.SI.Unit.Name.metre.expression.raised(to: 2))
     public static let heatCapacity = Self(name: "heat capacity", unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kelvin.expression)
     public static let entropy = Self(name: "entropy", unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kelvin.expression)
-    public static let specificHeatCapacity = Self(name: "specific heat capacity", unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kilogram.expression / BIPM.SI.Unit.Name.kelvin.expression)
+    public static let specificHeatCapacity = Self(
+        name: "specific heat capacity",
+        unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kilogram.expression / BIPM.SI.Unit.Name.kelvin.expression
+    )
     public static let specificEntropy = Self(name: "specific entropy", unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kilogram.expression / BIPM.SI.Unit.Name.kelvin.expression)
     public static let specificEnergy = Self(name: "specific energy", unit: BIPM.SI.Unit.Name.joule.expression / BIPM.SI.Unit.Name.kilogram.expression)
     public static let thermalConductivity = Self(name: "thermal conductivity", unit: BIPM.SI.Unit.Name.watt.expression / BIPM.SI.Unit.Name.metre.expression / BIPM.SI.Unit.Name.kelvin.expression)
