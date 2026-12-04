@@ -26,13 +26,11 @@ extension BIPM.SI.Conversion {
 
     public var approximation: Double {
         var base = piExponent < .zero ? 1 / Double.pi : Double.pi
-        var count = piExponent.numerator.absolute
+        var count = piExponent.numerator.absolute.clamped(UInt.self)
         var result = 1.0
         while count != 0 {
-            if count.isOdd { result *= base }
-            // swift-format-ignore: NeverUseForceTry
-            // swiftlint:disable:next force_try
-            count = try! count.quotientAndRemainder(dividingBy: 2).quotient
+            if count & 1 == 1 { result *= base }
+            count >>= 1
             if count != 0 { base *= base }
         }
         guard let degree = piExponent.denominator.exactly(Int.self) else {

@@ -7,7 +7,7 @@ extension BIPM.SI.Unit {
         return Self(factors: factors)
     }
     public static func / (lhs: Self, rhs: Self) -> Self { lhs * rhs.raised(to: -1) }
-    public func raised(to power: Int) -> Self { raised(to: Rational(Int128(power))) }
+    public func raised(to power: some BinaryInteger) -> Self { raised(to: Rational(power)) }
     public func raised(to power: Rational) -> Self { Self(factors: factors.mapValues { $0 * power }) }
 
     public func prefixed(_ prefix: BIPM.SI.Prefix) throws(BIPM.SI.Error) -> Self {
