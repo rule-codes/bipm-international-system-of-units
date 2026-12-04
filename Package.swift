@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "bipm-international-system-of-units",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
-    products: [.library(name: "International System of Units", targets: ["International System of Units"])],
+    products: [.library(name: "BIPM International System of Units", targets: ["BIPM International System of Units"])],
     dependencies: [
         .package(url: "https://github.com/rule-codes/bipm", branch: "main"),
         .package(url: "https://github.com/rule-codes/rational", branch: "main"),
@@ -13,7 +13,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "International System of Units",
+            name: "BIPM International System of Units",
             dependencies: [
                 .product(name: "BIPM", package: "bipm"),
                 .product(name: "Radical", package: "radical"),
@@ -21,9 +21,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "International System of Units Tests",
+            name: "BIPM International System of Units Tests",
             dependencies: [
-                .target(name: "International System of Units"),
+                .target(name: "BIPM International System of Units"),
                 .product(name: "Radical", package: "radical"),
                 .product(name: "Rational", package: "rational"),
             ]
