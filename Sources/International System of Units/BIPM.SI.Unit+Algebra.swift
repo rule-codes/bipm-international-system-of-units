@@ -18,6 +18,7 @@ extension BIPM.SI.Unit {
         case .si(.kilogram): throw .prefix
         case .si(.gram) where prefix == .kilo: return Self(.kilogram)
         case .si: break
+
         case .brochure(let unit):
             guard unit.permitsPrefix else { throw .prefix }
             if unit == .arcsecond && factor.spelling != "as" { throw .prefix }

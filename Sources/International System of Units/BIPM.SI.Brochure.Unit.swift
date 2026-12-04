@@ -165,6 +165,7 @@ extension BIPM.SI.Brochure.Unit {
         case .litre, .tonne, .barn, .bar, .gal, .dalton, .electronvolt, .neper, .bel,
             .var, .curie, .enzymeUnit, .arcsecond:
             true
+
         default: false
         }
     }

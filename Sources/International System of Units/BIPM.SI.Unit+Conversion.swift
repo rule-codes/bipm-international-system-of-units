@@ -17,6 +17,7 @@ extension BIPM.SI.Unit {
             switch factor.reference {
             case .si(let unit):
                 value = BIPM.SI.Conversion(unit == .gram ? BIPM.SI.Prefix.milli.factor : .one)
+
             case .brochure(let unit): value = try unit.conversion
             }
             let prefixed = try value.multiplied(by: BIPM.SI.Conversion(factor.prefix?.factor ?? .one))
