@@ -1,6 +1,6 @@
 # bipm-international-system-of-units
 
-Use this package when you need SI units, quantities and conversions to be exact and checked against the SI Brochure (ninth edition), not just dimensionally consistent. Start from `SI.Value` for an amount of a quantity in a unit, `SI.Unit` to build or parse unit expressions, and `SI.Quantity` for the kind of quantity, which decides which units are allowed. If you only need the decimal prefixes as data, use swift-iso-80000-1.
+Use this package when you need SI units, quantities and conversions to be exact and checked against the SI Brochure (ninth edition), not just dimensionally consistent. Its types live under `BIPM.InternationalSystemOfUnits`, whose acronym `BIPM.SI` is a typealias; below, `SI` is short for it. Start from `SI.Value` for an amount of a quantity in a unit, `SI.Unit` to build or parse unit expressions, and `SI.Quantity` for the kind of quantity, which decides which units are allowed. If you only need the decimal prefixes as data, use swift-iso-80000-1.
 
 ## Laws
 
