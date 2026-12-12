@@ -10,9 +10,15 @@ extension BIPM.InternationalSystemOfUnits.Brochure {
 extension BIPM.InternationalSystemOfUnits.Brochure.Ratio {
     public var symbol: String { self == .percent ? "%" : "ppm" }
 
-    public var factor: Rational {
+    public var factor: Rational { self == .percent ? Self.hundredth : Self.millionth }
+
+    private static let hundredth = fraction(100)
+
+    private static let millionth = fraction(1_000_000)
+
+    private static func fraction(_ denominator: Int) -> Rational {
         do {
-            return try Rational(numerator: 1, denominator: self == .percent ? 100 : 1_000_000)
+            return try Rational(numerator: 1, denominator: denominator)
         } catch {
             preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
         }

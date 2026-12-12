@@ -94,7 +94,13 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Unit {
         }
     }
 
-    public var dimension: BIPM.InternationalSystemOfUnits.Dimension {
+    public var dimension: BIPM.InternationalSystemOfUnits.Dimension { Self.dimensions[self, default: .one] }
+
+    private static let dimensions: [Self: BIPM.InternationalSystemOfUnits.Dimension] = Dictionary(
+        uniqueKeysWithValues: allCases.map { ($0, $0.defined) }
+    )
+
+    private var defined: BIPM.InternationalSystemOfUnits.Dimension {
         switch self {
         case .minute: .init([.time: 1])
         case .hour: .init([.time: 1])
@@ -158,7 +164,7 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Unit {
 
     public var expression: BIPM.InternationalSystemOfUnits.Unit { BIPM.InternationalSystemOfUnits.Unit(self) }
 
-    public static var table8: [Self] { allCases.filter { $0.category != .appendix } }
+    public static let table8: [Self] = allCases.filter { $0.category != .appendix }
 
     public var permitsPrefix: Bool {
         switch self {

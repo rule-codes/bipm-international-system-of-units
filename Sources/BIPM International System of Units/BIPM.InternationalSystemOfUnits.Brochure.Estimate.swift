@@ -10,7 +10,7 @@ extension BIPM.InternationalSystemOfUnits.Brochure {
 }
 
 extension BIPM.InternationalSystemOfUnits.Brochure.Estimate {
-    public static var dalton: Self {
+    public static let dalton: Self = {
         do {
             return Self(
                 numericalValue: 166_053_906_892 * (try Rational(10).raised(to: -38)),
@@ -21,5 +21,5 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Estimate {
         } catch {
             preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
         }
-    }
+    }()
 }

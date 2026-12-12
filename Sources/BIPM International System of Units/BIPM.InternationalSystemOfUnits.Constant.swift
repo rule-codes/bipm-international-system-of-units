@@ -37,7 +37,11 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public var significand: Rational {
+    public var significand: Rational { Self.significands[self, default: .one] }
+
+    private static let significands: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedSignificand) })
+
+    private var definedSignificand: Rational {
         do {
             return switch self {
             case .caesiumFrequency: 9_192_631_770
@@ -63,7 +67,11 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public var numericalValue: Rational {
+    public var numericalValue: Rational { Self.numericalValues[self, default: .one] }
+
+    private static let numericalValues: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedValue) })
+
+    private var definedValue: Rational {
         do {
             return significand * (try Rational(10).raised(to: exponent))
         } catch {
@@ -71,7 +79,11 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public var unit: BIPM.InternationalSystemOfUnits.Unit {
+    public var unit: BIPM.InternationalSystemOfUnits.Unit { Self.units[self, default: .one] }
+
+    private static let units: [Self: BIPM.InternationalSystemOfUnits.Unit] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedUnit) })
+
+    private var definedUnit: BIPM.InternationalSystemOfUnits.Unit {
         switch self {
         case .caesiumFrequency: BIPM.InternationalSystemOfUnits.Unit.Name.hertz.expression
         case .speedOfLight: BIPM.InternationalSystemOfUnits.Unit.Name.metre.expression / BIPM.InternationalSystemOfUnits.Unit.Name.second.expression
@@ -83,5 +95,5 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public static var photometricFrequency: Rational { 540_000_000_000_000 }
+    public static let photometricFrequency: Rational = 540_000_000_000_000
 }

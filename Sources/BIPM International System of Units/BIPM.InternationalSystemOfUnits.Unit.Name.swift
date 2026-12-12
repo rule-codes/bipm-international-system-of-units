@@ -106,7 +106,13 @@ extension BIPM.InternationalSystemOfUnits.Unit.Name {
         }
     }
 
-    public var dimension: BIPM.InternationalSystemOfUnits.Dimension {
+    public var dimension: BIPM.InternationalSystemOfUnits.Dimension { Self.dimensions[self, default: .one] }
+
+    private static let dimensions: [Self: BIPM.InternationalSystemOfUnits.Dimension] = Dictionary(
+        uniqueKeysWithValues: allCases.map { ($0, $0.defined) }
+    )
+
+    private var defined: BIPM.InternationalSystemOfUnits.Dimension {
         switch self {
         case .second: .init([.time: 1])
         case .metre: .init([.length: 1])
@@ -149,5 +155,5 @@ extension BIPM.InternationalSystemOfUnits.Unit.Name {
 
     public static var base: [Self] { BIPM.InternationalSystemOfUnits.Base.allCases.map(\.unit) }
 
-    public static var special: [Self] { allCases.filter { !base.contains($0) && $0 != .gram } }
+    public static let special: [Self] = allCases.filter { !base.contains($0) && $0 != .gram }
 }

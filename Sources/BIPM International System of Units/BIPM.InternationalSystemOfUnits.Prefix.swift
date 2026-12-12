@@ -90,7 +90,11 @@ extension BIPM.InternationalSystemOfUnits.Prefix {
         }
     }
 
-    public var factor: Rational {
+    public var factor: Rational { Self.factors[self, default: .one] }
+
+    private static let factors: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.defined) })
+
+    private var defined: Rational {
         do {
             return try Rational(10).raised(to: exponent)
         } catch {

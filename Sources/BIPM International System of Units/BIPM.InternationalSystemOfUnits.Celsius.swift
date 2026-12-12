@@ -6,13 +6,13 @@ extension BIPM.InternationalSystemOfUnits {
 }
 
 extension BIPM.InternationalSystemOfUnits.Celsius {
-    public static var origin: Rational {
+    public static let origin: Rational = {
         do {
             return try Rational(numerator: 27_315, denominator: 100)
         } catch {
             preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
         }
-    }
+    }()
 
     public static func fromKelvin(_ value: Rational) -> Rational {
         value - origin

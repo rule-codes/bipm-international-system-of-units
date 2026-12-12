@@ -4,17 +4,17 @@ extension BIPM.InternationalSystemOfUnits {
     public struct Quantity: Hashable, Sendable {
         public let name: String
         public let unit: Unit
+        public let dimension: Dimension
 
         public init(name: String, unit: Unit) {
             self.name = name
             self.unit = unit
+            self.dimension = unit.dimension
         }
     }
 }
 
 extension BIPM.InternationalSystemOfUnits.Quantity {
-    public var dimension: BIPM.InternationalSystemOfUnits.Dimension { unit.dimension }
-
     public func accepts(_ expression: BIPM.InternationalSystemOfUnits.Unit) -> Bool {
         guard dimension == expression.dimension else { return false }
         if self == .planeAngle || self == .phaseAngle {
