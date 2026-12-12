@@ -58,6 +58,13 @@ extension `BIPM.InternationalSystemOfUnits.Normalization Tests` {
             #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Notation.decimal(".5") }
             #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Notation.decimal("+") }
             #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Notation.decimal("1,234.5") }
+            #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Notation.decimal("1.") }
+            #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Notation.decimal("") }
+        }
+        @Test func `a valid decimal is returned as written`() throws {
+            #expect(try BIPM.InternationalSystemOfUnits.Notation.decimal("-12.5") == "-12.5")
+            #expect(try BIPM.InternationalSystemOfUnits.Notation.decimal("+3,14", marker: .comma) == "+3,14")
+            #expect(try BIPM.InternationalSystemOfUnits.Notation.decimal("42") == "42")
         }
         @Test func `unit exponents preserve arbitrary precision`() throws {
             let power: Rational = 999_999_999_999_999_999_999_999_999_999_999_999_999_999_999_999_999

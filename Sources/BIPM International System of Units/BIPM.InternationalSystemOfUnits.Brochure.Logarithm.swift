@@ -17,9 +17,11 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Logarithm {
         }
     }
     public var base: String { self == .neper ? "e" : "10" }
-    public var multiplier: Rational { self == .decibel ? Self.ten : .one }
+    public var multiplier: Rational { self == .decibel ? Self.ten : Self.one }
 
     private static let ten: Rational = 10
+
+    private static let one: Rational = 1
     public var equation: String {
         switch self {
         case .neper: "LA/Np = ln(A2/A1)"
