@@ -34,13 +34,14 @@ extension BIPM.InternationalSystemOfUnits.Unit {
 
     public var isCoherent: Bool {
         guard isSI, !contains(.degreeCelsius) else { return false }
+        if factors.keys.allSatisfy({ $0.prefix == nil && $0.reference != .si(.gram) }) { return true }
         do { return try conversion(to: coherent).factor.rational == .one } catch { return false }
     }
 
     public var coherent: Self {
         var result = Self.one
-        for base in BIPM.InternationalSystemOfUnits.Base.allCases {
-            result *= base.unit.expression.raised(to: dimension[base])
+        for (base, exponent) in dimension.exponents {
+            result *= base.unit.expression.raised(to: exponent)
         }
         return result
     }
