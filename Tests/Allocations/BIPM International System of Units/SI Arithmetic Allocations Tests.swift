@@ -5,23 +5,22 @@
     import Testing
 
     extension Allocations {
-        typealias SI = BIPM.InternationalSystemOfUnits
 
         static let kelvin: Rational = 300
         static let square: Rational = 2
-        static let force = SI.Unit.Name.newton.dimension
-        static let time = SI.Unit.Name.second.dimension
-        static let newton = SI.Unit.Name.newton.expression
-        static let metre = SI.Unit.Name.metre.expression
-        static let second = SI.Unit.Name.second.expression
-        static let radian = SI.Unit.Name.radian.expression
-        static let hour = SI.Brochure.Unit.hour.expression
+        static let force = BIPM.InternationalSystemOfUnits.Unit.Name.newton.dimension
+        static let time = BIPM.InternationalSystemOfUnits.Unit.Name.second.dimension
+        static let newton = BIPM.InternationalSystemOfUnits.Unit.Name.newton.expression
+        static let metre = BIPM.InternationalSystemOfUnits.Unit.Name.metre.expression
+        static let second = BIPM.InternationalSystemOfUnits.Unit.Name.second.expression
+        static let radian = BIPM.InternationalSystemOfUnits.Unit.Name.radian.expression
+        static let hour = BIPM.InternationalSystemOfUnits.Brochure.Unit.hour.expression
 
         @Test
         func `a logarithmic conversion divides two Rational multipliers`() {
             Self.record("BIPM.InternationalSystemOfUnits.Brochure.Logarithm.conversion(to:)", expected: 20) {
-                do throws(SI.Error) {
-                    Benchmark.consume(try SI.Brochure.Logarithm.decibel.conversion(to: .bel))
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try BIPM.InternationalSystemOfUnits.Brochure.Logarithm.decibel.conversion(to: .bel))
                 } catch {}
             }
         }
@@ -29,14 +28,14 @@
         @Test
         func `a Celsius value from kelvin subtracts two Rational values`() {
             Self.record("BIPM.InternationalSystemOfUnits.Celsius.fromKelvin(_:)", expected: 18) {
-                Benchmark.consume(SI.Celsius.fromKelvin(Self.kelvin))
+                Benchmark.consume(BIPM.InternationalSystemOfUnits.Celsius.fromKelvin(Self.kelvin))
             }
         }
 
         @Test
         func `a kelvin value from Celsius adds two Rational values`() {
             Self.record("BIPM.InternationalSystemOfUnits.Celsius.toKelvin(_:)", expected: 16) {
-                Benchmark.consume(SI.Celsius.toKelvin(Self.kelvin))
+                Benchmark.consume(BIPM.InternationalSystemOfUnits.Celsius.toKelvin(Self.kelvin))
             }
         }
 
@@ -78,8 +77,8 @@
         @Test
         func `a prefixed unit name builds a unit of one factor`() {
             Self.record("BIPM.InternationalSystemOfUnits.Unit.Name.prefixed(_:)", expected: 10) {
-                do throws(SI.Error) {
-                    Benchmark.consume(try SI.Unit.Name.gram.prefixed(.milli))
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try BIPM.InternationalSystemOfUnits.Unit.Name.gram.prefixed(.milli))
                 } catch {}
             }
         }
@@ -101,7 +100,7 @@
         @Test
         func `a unit conversion reduces the quotient to a radical factor`() {
             Self.record("BIPM.InternationalSystemOfUnits.Unit.conversion(to:)", expected: 356) {
-                do throws(SI.Error) {
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
                     Benchmark.consume(try Self.hour.conversion(to: Self.second))
                 } catch {}
             }
@@ -110,7 +109,7 @@
         @Test
         func `an interval conversion reduces the quotient to a radical factor`() {
             Self.record("BIPM.InternationalSystemOfUnits.Unit.intervalConversion(to:)", expected: 356) {
-                do throws(SI.Error) {
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
                     Benchmark.consume(try Self.hour.intervalConversion(to: Self.second))
                 } catch {}
             }
@@ -119,8 +118,8 @@
         @Test
         func `a parsed unit symbol builds its factors`() {
             Self.record("BIPM.InternationalSystemOfUnits.Unit.init(symbol:scope:)", expected: 46) {
-                do throws(SI.Error) {
-                    Benchmark.consume(try SI.Unit(symbol: "m/s"))
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try BIPM.InternationalSystemOfUnits.Unit(symbol: "m/s"))
                 } catch {}
             }
         }
@@ -142,8 +141,8 @@
         @Test
         func `a value checks its unit against the quantity`() {
             Self.record("BIPM.InternationalSystemOfUnits.Value.init(_:quantity:unit:)", expected: 25) {
-                do throws(SI.Error) {
-                    Benchmark.consume(try SI.Value(Self.kelvin, quantity: .length, unit: Self.metre))
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try BIPM.InternationalSystemOfUnits.Value(Self.kelvin, quantity: .length, unit: Self.metre))
                 } catch {}
             }
         }
