@@ -132,8 +132,8 @@
         }
 
         @Test
-        func `a raised unit builds a dictionary of Rational powers`() {
-            Self.record("BIPM.InternationalSystemOfUnits.Unit.raised(to:)", expected: 15) {
+        func `a raised unit holds one dictionary of Rational powers`() {
+            Self.record("BIPM.InternationalSystemOfUnits.Unit.raised(to: Rational)", expected: 1) {
                 Benchmark.consume(Self.metre.raised(to: Self.square))
             }
         }
