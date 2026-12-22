@@ -20,7 +20,7 @@ extension BIPM.InternationalSystemOfUnits.Definition {
             }
             return try Rational.one.divided(by: product)
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }
 

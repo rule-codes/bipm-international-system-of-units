@@ -2,7 +2,7 @@ public import Radical
 public import Rational
 
 extension BIPM.InternationalSystemOfUnits {
-    public struct Conversion: Equatable, Sendable {
+    public struct Conversion: Hashable, Sendable {
         public let factor: Radical
         public let piExponent: Rational
 
@@ -34,7 +34,7 @@ extension BIPM.InternationalSystemOfUnits.Conversion {
             if count != 0 { base *= base }
         }
         guard let degree = piExponent.denominator.exactly(Int.self) else {
-            preconditionFailure("Conversion construction validates the root index")
+            preconditionFailure()
         }
         return factor.approximation * Radical.root(result, degree: degree)
     }

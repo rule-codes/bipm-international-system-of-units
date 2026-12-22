@@ -4,7 +4,7 @@ extension BIPM.InternationalSystemOfUnits {
 
 extension BIPM.InternationalSystemOfUnits.Notation {
     public static func decimal(_ text: String, marker: Marker = .point) throws(BIPM.InternationalSystemOfUnits.Error) -> String {
-        var body = text[...]
+        var body = Substring(text)
         if body.first == "-" || body.first == "+" { body = body.dropFirst() }
         guard !body.isEmpty else { throw .syntax }
         let separator = Character(marker.rawValue)

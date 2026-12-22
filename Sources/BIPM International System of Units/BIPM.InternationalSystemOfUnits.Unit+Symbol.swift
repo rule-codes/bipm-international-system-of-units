@@ -15,7 +15,7 @@ extension BIPM.InternationalSystemOfUnits.Unit {
         if power.denominator != 1 { return "^(\(power))" }
         let digits: [Character: String] = ["0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻"]
         return power.description.map { digit in
-            guard let symbol = digits[digit] else { preconditionFailure("Integer spelling contains only a sign and digits") }
+            guard let symbol = digits[digit] else { preconditionFailure() }
             return symbol
         }.joined()
     }

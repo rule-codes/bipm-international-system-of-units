@@ -10,7 +10,7 @@ extension BIPM.InternationalSystemOfUnits.Celsius {
         do {
             return try Rational(numerator: 27_315, denominator: 100)
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }()
 

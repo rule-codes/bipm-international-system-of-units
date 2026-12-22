@@ -10,7 +10,7 @@ extension BIPM.InternationalSystemOfUnits.Convention {
         do {
             return try Rational(numerator: 980_665, denominator: 100_000)
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }()
 

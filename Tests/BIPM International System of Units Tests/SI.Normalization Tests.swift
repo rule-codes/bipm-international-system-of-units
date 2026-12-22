@@ -45,6 +45,8 @@ extension `BIPM.InternationalSystemOfUnits.Normalization Tests` {
             #expect(try BIPM.InternationalSystemOfUnits.Unit(symbol: "kg⋅m²⋅s⁻³") == expression)
             #expect(try BIPM.InternationalSystemOfUnits.Unit(symbol: "kg m²/(s s²)") == expression)
             #expect(try BIPM.InternationalSystemOfUnits.Unit(symbol: "(m/s)^2").symbol == "m²⋅s⁻²")
+            #expect(try BIPM.InternationalSystemOfUnits.Unit(symbol: "m^(1/2)").raised(to: 2) == BIPM.InternationalSystemOfUnits.Unit.Name.metre.expression)
+            #expect(throws: BIPM.InternationalSystemOfUnits.Error.syntax) { try BIPM.InternationalSystemOfUnits.Unit(symbol: "m^(1/0)") }
             #expect(try BIPM.InternationalSystemOfUnits.Unit.Name.gram.prefixed(.kilo) == BIPM.InternationalSystemOfUnits.Unit.Name.kilogram.expression)
             #expect(try BIPM.InternationalSystemOfUnits.Unit(symbol: "mas").symbol == "mas")
             #expect(throws: BIPM.InternationalSystemOfUnits.Error.ambiguous) { try BIPM.InternationalSystemOfUnits.Unit(symbol: "as") }

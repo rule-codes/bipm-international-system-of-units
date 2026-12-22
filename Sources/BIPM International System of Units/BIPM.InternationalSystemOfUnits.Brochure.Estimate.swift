@@ -19,7 +19,7 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Estimate {
                 source: "CODATA 2022; BIPM.InternationalSystemOfUnits Brochure v4.01, Table 8(i)"
             )
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }()
 }

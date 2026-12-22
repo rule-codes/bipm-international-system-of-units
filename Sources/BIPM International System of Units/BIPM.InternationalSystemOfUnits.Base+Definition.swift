@@ -1,9 +1,7 @@
 extension BIPM.InternationalSystemOfUnits.Base {
-    public var definition: BIPM.InternationalSystemOfUnits.Definition { Self.definitions[self, default: .init([:])] }
+    public var definition: BIPM.InternationalSystemOfUnits.Definition { Self.definitions[self] }
 
-    private static let definitions: [Self: BIPM.InternationalSystemOfUnits.Definition] = Dictionary(
-        uniqueKeysWithValues: allCases.map { ($0, $0.defined) }
-    )
+    private static let definitions = BIPM.InternationalSystemOfUnits.Table<Self, BIPM.InternationalSystemOfUnits.Definition> { $0.defined }
 
     private var defined: BIPM.InternationalSystemOfUnits.Definition {
         switch self {

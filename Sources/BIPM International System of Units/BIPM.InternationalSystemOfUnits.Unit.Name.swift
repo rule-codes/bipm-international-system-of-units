@@ -106,11 +106,9 @@ extension BIPM.InternationalSystemOfUnits.Unit.Name {
         }
     }
 
-    public var dimension: BIPM.InternationalSystemOfUnits.Dimension { Self.dimensions[self, default: .one] }
+    public var dimension: BIPM.InternationalSystemOfUnits.Dimension { Self.dimensions[self] }
 
-    private static let dimensions: [Self: BIPM.InternationalSystemOfUnits.Dimension] = Dictionary(
-        uniqueKeysWithValues: allCases.map { ($0, $0.defined) }
-    )
+    private static let dimensions = BIPM.InternationalSystemOfUnits.Table<Self, BIPM.InternationalSystemOfUnits.Dimension> { $0.defined }
 
     private var defined: BIPM.InternationalSystemOfUnits.Dimension {
         switch self {

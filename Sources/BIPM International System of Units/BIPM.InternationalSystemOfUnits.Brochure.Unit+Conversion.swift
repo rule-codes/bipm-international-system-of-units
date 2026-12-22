@@ -4,16 +4,14 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Unit {
     public var conversion: BIPM.InternationalSystemOfUnits.Conversion {
         get throws(BIPM.InternationalSystemOfUnits.Error) {
             if self == .dalton { throw .experimental }
-            if [.neper, .bel, .decibel].contains(self) { throw .logarithmic }
-            return Self.conversions[self, default: .init()]
+            guard let conversion = Self.conversions[self] else { throw .logarithmic }
+            return conversion
         }
     }
 
-    private static let conversions: [Self: BIPM.InternationalSystemOfUnits.Conversion] = Dictionary(
-        uniqueKeysWithValues: allCases.filter { ![.dalton, .neper, .bel, .decibel].contains($0) }.map { ($0, $0.defined) }
-    )
+    private static let conversions = BIPM.InternationalSystemOfUnits.Table<Self, BIPM.InternationalSystemOfUnits.Conversion?> { $0.defined }
 
-    private var defined: BIPM.InternationalSystemOfUnits.Conversion {
+    private var defined: BIPM.InternationalSystemOfUnits.Conversion? {
         do {
             switch self {
             case .minute: return .init(Rational(60))
@@ -30,19 +28,16 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Unit {
             case .angstrom: return .init(Rational(1) * (try Rational(10).raised(to: -10)))
             case .gal: return .init(Rational(1) * (try Rational(10).raised(to: -2)))
             case .bar: return .init(Rational(1) * (try Rational(10).raised(to: 5)))
-            case .dalton: preconditionFailure("Experimental value requires an estimate")
             case .astronomicalUnit: return .init(Rational(149_597_870_700))
             case .nauticalMile: return .init(Rational(1852))
             case .knot: return .init(try (Rational(1852)).divided(by: 3600))
             case .electronvolt: return .init(Rational(1_602_176_634) * (try Rational(10).raised(to: -28)))
-            case .neper: preconditionFailure("Logarithmic quantity required")
-            case .bel: preconditionFailure("Logarithmic quantity required")
-            case .decibel: preconditionFailure("Logarithmic quantity required")
+            case .dalton, .neper, .bel, .decibel: return nil
             case .var: return .init(Rational(1))
             case .atmosphere: return .init(Rational(101325))
             case .curie: return .init(Rational(37) * (try Rational(10).raised(to: 9)))
             case .enzymeUnit: return .init(try (Rational(1) * (try Rational(10).raised(to: -6))).divided(by: 60))
             }
-        } catch { preconditionFailure("A fixed conversion has a nonzero divisor") }
+        } catch { preconditionFailure() }
     }
 }

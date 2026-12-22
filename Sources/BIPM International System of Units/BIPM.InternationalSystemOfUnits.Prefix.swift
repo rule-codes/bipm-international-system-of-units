@@ -90,15 +90,15 @@ extension BIPM.InternationalSystemOfUnits.Prefix {
         }
     }
 
-    public var factor: Rational { Self.factors[self, default: .one] }
+    public var factor: Rational { Self.factors[self] }
 
-    private static let factors: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.defined) })
+    private static let factors = BIPM.InternationalSystemOfUnits.Table<Self, Rational> { $0.defined }
 
     private var defined: Rational {
         do {
             return try Rational(10).raised(to: exponent)
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }
 }

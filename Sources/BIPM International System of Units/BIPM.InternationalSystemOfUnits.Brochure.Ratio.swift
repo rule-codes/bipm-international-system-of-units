@@ -20,9 +20,7 @@ extension BIPM.InternationalSystemOfUnits.Brochure.Ratio {
         do {
             return try Rational(numerator: 1, denominator: denominator)
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }
-
-    public var source: String { "BIPM.InternationalSystemOfUnits Brochure section 5.4.7; a relative-value notation, not an BIPM.InternationalSystemOfUnits unit or prefix" }
 }

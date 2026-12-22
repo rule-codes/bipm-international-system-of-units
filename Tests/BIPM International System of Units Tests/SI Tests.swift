@@ -171,3 +171,94 @@ extension `BIPM.InternationalSystemOfUnits Tests` {
         }
     }
 }
+
+extension `BIPM.InternationalSystemOfUnits Tests` {
+    @Suite struct `BIPM.InternationalSystemOfUnits names and symbols` {
+        @Test func `the defining constants carry the names and symbols of table one`() {
+            let expected: [(BIPM.InternationalSystemOfUnits.Constant, String, String)] = [
+                (.caesiumFrequency, "ΔνCs", "unperturbed ground-state hyperfine transition frequency of the caesium 133 atom"),
+                (.speedOfLight, "c", "speed of light in vacuum"), (.planck, "h", "Planck constant"),
+                (.elementaryCharge, "e", "elementary charge"), (.boltzmann, "k", "Boltzmann constant"),
+                (.avogadro, "NA", "Avogadro constant"),
+                (.luminousEfficacy, "Kcd", "luminous efficacy of monochromatic radiation of frequency 540 × 10¹² Hz"),
+            ]
+            #expect(expected.map(\.0) == BIPM.InternationalSystemOfUnits.Constant.allCases)
+            for (constant, symbol, name) in expected {
+                #expect(constant.symbol == symbol)
+                #expect(constant.name == name)
+            }
+        }
+
+        @Test func `a dimension is a product of powers of the base symbols of table three`() {
+            #expect(BIPM.InternationalSystemOfUnits.Base.allCases.map(\.symbol) == ["T", "L", "M", "I", "Θ", "N", "J"])
+            let length = BIPM.InternationalSystemOfUnits.Dimension([.length: 1])
+            let time = BIPM.InternationalSystemOfUnits.Dimension([.time: 1])
+            #expect((length / time).symbol == "T^(-1) L")
+            #expect((length / time) * time == length)
+            #expect((length / length).symbol == "1")
+        }
+
+        @Test func `a prefix name is joined to the unit name without a space`() throws {
+            func names(_ unit: BIPM.InternationalSystemOfUnits.Unit) -> [String] { unit.factors.keys.map(\.name) }
+            #expect(names(try BIPM.InternationalSystemOfUnits.Unit.Name.metre.prefixed(.kilo)) == ["kilometre"])
+            #expect(names(try BIPM.InternationalSystemOfUnits.Brochure.Unit.litre.expression.prefixed(.hecto)) == ["hectolitre"])
+            #expect(names(BIPM.InternationalSystemOfUnits.Unit.Name.degreeCelsius.expression) == ["degree Celsius"])
+            for unit in BIPM.InternationalSystemOfUnits.Unit.Name.allCases where unit != .degreeCelsius { #expect(unit.name == unit.rawValue) }
+        }
+
+        @Test func `the brochure's units are named as in table eight`() {
+            let spelled: [BIPM.InternationalSystemOfUnits.Brochure.Unit: String] = [
+                .arcminute: "minute", .arcsecond: "second", .astronomicalUnit: "astronomical unit", .nauticalMile: "nautical mile",
+                .atmosphere: "standard atmosphere", .enzymeUnit: "unit",
+            ]
+            for unit in BIPM.InternationalSystemOfUnits.Brochure.Unit.allCases { #expect(unit.name == spelled[unit] ?? unit.rawValue) }
+            #expect(BIPM.InternationalSystemOfUnits.Brochure.Ratio.percent.symbol == "%")
+            #expect(BIPM.InternationalSystemOfUnits.Brochure.Ratio.partsPerMillion.symbol == "ppm")
+        }
+    }
+
+    @Suite struct `BIPM.InternationalSystemOfUnits value arithmetic` {
+        @Test func `values that differ only in their unit are equal and hash alike`() throws {
+            let kilometre = try BIPM.InternationalSystemOfUnits.Unit.Name.metre.prefixed(.kilo)
+            let far = try BIPM.InternationalSystemOfUnits.Value(1, quantity: .length, unit: kilometre)
+            let same = try BIPM.InternationalSystemOfUnits.Value(1000, quantity: .length)
+            #expect(far == same && far.hashValue == same.hashValue)
+            #expect(try far != BIPM.InternationalSystemOfUnits.Value(1001, quantity: .length))
+            let degree = BIPM.InternationalSystemOfUnits.Brochure.Unit.degree.expression
+            let turned = try BIPM.InternationalSystemOfUnits.Value(180, quantity: .planeAngle, unit: degree)
+            #expect(try turned != BIPM.InternationalSystemOfUnits.Value(1, quantity: .planeAngle))
+            #expect(try abs(turned.approximation(in: BIPM.InternationalSystemOfUnits.Unit.Name.radian.expression) - Double.pi) < 1e-14)
+        }
+
+        @Test func `values in a unit without an exact conversion are equal when unit and number are`() throws {
+            let dalton = BIPM.InternationalSystemOfUnits.Brochure.Unit.dalton.expression
+            let two = try BIPM.InternationalSystemOfUnits.Value(2, quantity: .mass, unit: dalton)
+            let again = try BIPM.InternationalSystemOfUnits.Value(2, quantity: .mass, unit: dalton)
+            #expect(two == again && two.hashValue == again.hashValue)
+            #expect(try two != BIPM.InternationalSystemOfUnits.Value(3, quantity: .mass, unit: dalton))
+            #expect(try two != BIPM.InternationalSystemOfUnits.Value(2, quantity: .mass))
+        }
+
+        @Test func `a difference is in the first unit, and between temperatures it is an interval`() throws {
+            let kilometre = try BIPM.InternationalSystemOfUnits.Unit.Name.metre.prefixed(.kilo)
+            let far = try BIPM.InternationalSystemOfUnits.Value(3, quantity: .length, unit: kilometre)
+            let near = try BIPM.InternationalSystemOfUnits.Value(500, quantity: .length)
+            #expect(try far.subtracting(near).numericalValue == Rational(numerator: 5, denominator: 2))
+            let celsius = BIPM.InternationalSystemOfUnits.Unit.Name.degreeCelsius.expression
+            let warm = try BIPM.InternationalSystemOfUnits.Value(37, quantity: .celsiusTemperature, unit: celsius)
+            let cold = try BIPM.InternationalSystemOfUnits.Value(-3, quantity: .celsiusTemperature, unit: celsius)
+            let interval = try warm.subtracting(cold)
+            #expect(interval.quantity == .temperatureInterval && interval.numericalValue == 40)
+            #expect(try interval.approximation(in: BIPM.InternationalSystemOfUnits.Unit.Name.kelvin.expression) == 40)
+            #expect(throws: BIPM.InternationalSystemOfUnits.Error.quantity) { try far.subtracting(warm) }
+        }
+
+        @Test func `a product has the product of the units, and a Celsius temperature is refused`() throws {
+            let force = try BIPM.InternationalSystemOfUnits.Value(3, quantity: .force)
+            let way = try BIPM.InternationalSystemOfUnits.Value(2, quantity: .length)
+            #expect(try force.multiplied(by: way, as: .energy) == BIPM.InternationalSystemOfUnits.Value(6, quantity: .energy))
+            let warm = try BIPM.InternationalSystemOfUnits.Value(1, quantity: .celsiusTemperature)
+            #expect(throws: BIPM.InternationalSystemOfUnits.Error.affine) { try warm.multiplied(by: way, as: .length) }
+        }
+    }
+}

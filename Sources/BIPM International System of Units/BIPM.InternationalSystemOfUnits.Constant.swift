@@ -37,9 +37,9 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public var significand: Rational { Self.significands[self, default: .one] }
+    public var significand: Rational { Self.significands[self] }
 
-    private static let significands: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedSignificand) })
+    private static let significands = BIPM.InternationalSystemOfUnits.Table<Self, Rational> { $0.definedSignificand }
 
     private var definedSignificand: Rational {
         do {
@@ -53,7 +53,7 @@ extension BIPM.InternationalSystemOfUnits.Constant {
             case .luminousEfficacy: 683
             }
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }
 
@@ -67,21 +67,21 @@ extension BIPM.InternationalSystemOfUnits.Constant {
         }
     }
 
-    public var numericalValue: Rational { Self.numericalValues[self, default: .one] }
+    public var numericalValue: Rational { Self.numericalValues[self] }
 
-    private static let numericalValues: [Self: Rational] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedValue) })
+    private static let numericalValues = BIPM.InternationalSystemOfUnits.Table<Self, Rational> { $0.definedValue }
 
     private var definedValue: Rational {
         do {
             return significand * (try Rational(10).raised(to: exponent))
         } catch {
-            preconditionFailure("The fixed definition must be representable and have a nonzero divisor")
+            preconditionFailure()
         }
     }
 
-    public var unit: BIPM.InternationalSystemOfUnits.Unit { Self.units[self, default: .one] }
+    public var unit: BIPM.InternationalSystemOfUnits.Unit { Self.units[self] }
 
-    private static let units: [Self: BIPM.InternationalSystemOfUnits.Unit] = Dictionary(uniqueKeysWithValues: allCases.map { ($0, $0.definedUnit) })
+    private static let units = BIPM.InternationalSystemOfUnits.Table<Self, BIPM.InternationalSystemOfUnits.Unit> { $0.definedUnit }
 
     private var definedUnit: BIPM.InternationalSystemOfUnits.Unit {
         switch self {
