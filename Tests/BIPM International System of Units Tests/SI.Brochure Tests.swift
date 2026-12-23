@@ -48,6 +48,13 @@ extension `BIPM.InternationalSystemOfUnits.Brochure Tests` {
             #expect(try BIPM.InternationalSystemOfUnits.Brochure.Unit.arcsecond.conversion.factor.radicand * 648000 == 1)
         }
 
+        @Test func `a conversion made outside the package scales by its coefficient`() throws {
+            let foot = BIPM.InternationalSystemOfUnits.Conversion(try Rational(3048).divided(by: 10000))
+            #expect(try foot.applying(to: 10000) == 3048)
+            #expect(foot.piExponent == 0)
+            #expect(try BIPM.InternationalSystemOfUnits.Conversion().applying(to: 7) == 7)
+        }
+
         @Test func `experimental dalton is never an exact BIPM.InternationalSystemOfUnits scale`() throws {
             #expect(throws: BIPM.InternationalSystemOfUnits.Error.experimental) { try BIPM.InternationalSystemOfUnits.Brochure.Unit.dalton.conversion }
             let estimate = BIPM.InternationalSystemOfUnits.Brochure.Estimate.dalton

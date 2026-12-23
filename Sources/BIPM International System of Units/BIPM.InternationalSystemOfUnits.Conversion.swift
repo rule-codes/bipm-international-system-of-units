@@ -6,7 +6,11 @@ extension BIPM.InternationalSystemOfUnits {
         public let factor: Radical
         public let piExponent: Rational
 
-        internal init(_ coefficient: Rational = .one, piExponent: Rational = 0) {
+        public init(_ coefficient: Rational = .one) {
+            self.init(coefficient, piExponent: 0)
+        }
+
+        internal init(_ coefficient: Rational, piExponent: Rational) {
             self.factor = .init(coefficient)
             self.piExponent = piExponent
         }
