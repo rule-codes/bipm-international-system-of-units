@@ -154,5 +154,26 @@
                 } catch {}
             }
         }
+
+        @Test
+        func `a product of values holds one dictionary of Rational powers`() throws {
+            let length = try BIPM.InternationalSystemOfUnits.Value(Self.kelvin, quantity: .length)
+            Self.record("BIPM.InternationalSystemOfUnits.Value.multiplied(by:as:)", expected: 1) {
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try length.multiplied(by: length, as: .area))
+                } catch {}
+            }
+        }
+
+        @Test
+        func `a quotient of values holds one dictionary of Rational powers`() throws {
+            let length = try BIPM.InternationalSystemOfUnits.Value(Self.kelvin, quantity: .length)
+            let duration = try BIPM.InternationalSystemOfUnits.Value(Self.square, quantity: .time)
+            Self.record("BIPM.InternationalSystemOfUnits.Value.divided(by:as:)", expected: 1) {
+                do throws(BIPM.InternationalSystemOfUnits.Error) {
+                    Benchmark.consume(try length.divided(by: duration, as: .speed))
+                } catch {}
+            }
+        }
     }
 #endif

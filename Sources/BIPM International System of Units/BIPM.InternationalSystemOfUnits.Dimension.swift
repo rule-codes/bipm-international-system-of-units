@@ -5,7 +5,7 @@ extension BIPM.InternationalSystemOfUnits {
         public let exponents: [Base: Rational]
 
         public init(_ exponents: [Base: Rational] = [:]) {
-            self.exponents = exponents.filter { $0.value != .zero }
+            self.exponents = exponents.values.contains(.zero) ? exponents.filter { $0.value != .zero } : exponents
         }
     }
 }

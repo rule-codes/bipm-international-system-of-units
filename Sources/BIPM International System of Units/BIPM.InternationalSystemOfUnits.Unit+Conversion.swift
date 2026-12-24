@@ -2,13 +2,18 @@ import Rational
 
 extension BIPM.InternationalSystemOfUnits.Unit {
     public func conversion(to other: Self) throws(BIPM.InternationalSystemOfUnits.Error) -> BIPM.InternationalSystemOfUnits.Conversion {
-        guard dimension == other.dimension else { throw .dimension }
+        guard measuresSame(as: other) else { throw .dimension }
         if contains(.degreeCelsius) || other.contains(.degreeCelsius) { throw .affine }
+        if self == other { return .init() }
         return try (self / other).reduction()
     }
     public func intervalConversion(to other: Self) throws(BIPM.InternationalSystemOfUnits.Error) -> BIPM.InternationalSystemOfUnits.Conversion {
-        guard dimension == other.dimension else { throw .dimension }
+        guard measuresSame(as: other) else { throw .dimension }
+        if self == other { return .init() }
         return try (self / other).reduction()
+    }
+    private func measuresSame(as other: Self) -> Bool {
+        BIPM.InternationalSystemOfUnits.Base.allCases.allSatisfy { exponent(of: $0) == other.exponent(of: $0) }
     }
     internal func reduction() throws(BIPM.InternationalSystemOfUnits.Error) -> BIPM.InternationalSystemOfUnits.Conversion {
         var result = BIPM.InternationalSystemOfUnits.Conversion()

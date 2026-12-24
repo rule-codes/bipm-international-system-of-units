@@ -21,7 +21,16 @@ extension BIPM.InternationalSystemOfUnits.Unit {
     private static let brochure = BIPM.InternationalSystemOfUnits.Table<BIPM.InternationalSystemOfUnits.Brochure.Unit, Self> { Self(factors: [Factor(.brochure($0)): 1]) }
 
     public var dimension: BIPM.InternationalSystemOfUnits.Dimension {
-        factors.reduce(.one) { $0 * $1.key.reference.dimension.raised(to: $1.value) }
+        var exponents: [BIPM.InternationalSystemOfUnits.Base: Rational] = [:]
+        for base in BIPM.InternationalSystemOfUnits.Base.allCases {
+            let exponent = exponent(of: base)
+            if exponent != 0 { exponents[base] = exponent }
+        }
+        return .init(exponents)
+    }
+
+    internal func exponent(of base: BIPM.InternationalSystemOfUnits.Base) -> Rational {
+        factors.reduce(0) { $0 + $1.key.reference.dimension[base] * $1.value }
     }
 
     public var isSI: Bool {

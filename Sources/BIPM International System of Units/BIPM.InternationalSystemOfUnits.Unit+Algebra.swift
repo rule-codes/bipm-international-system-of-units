@@ -6,7 +6,11 @@ extension BIPM.InternationalSystemOfUnits.Unit {
         for (factor, power) in rhs.factors { factors[factor, default: 0] += power }
         return Self(factors: factors)
     }
-    public static func / (lhs: Self, rhs: Self) -> Self { lhs * rhs.raised(to: -1) }
+    public static func / (lhs: Self, rhs: Self) -> Self {
+        var factors = lhs.factors
+        for (factor, power) in rhs.factors { factors[factor] = factors[factor, default: 0] - power }
+        return Self(factors: factors)
+    }
     public func raised(to power: some BinaryInteger) -> Self { raised(to: Rational(power)) }
     public func raised(to power: Rational) -> Self { factors.isEmpty ? self : Self(factors: factors.mapValues { $0 * power }) }
 

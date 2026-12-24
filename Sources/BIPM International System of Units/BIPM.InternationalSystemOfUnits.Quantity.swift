@@ -16,7 +16,8 @@ extension BIPM.InternationalSystemOfUnits {
 
 extension BIPM.InternationalSystemOfUnits.Quantity {
     public func accepts(_ expression: BIPM.InternationalSystemOfUnits.Unit) -> Bool {
-        guard dimension == expression.dimension else { return false }
+        guard BIPM.InternationalSystemOfUnits.Base.allCases.allSatisfy({ expression.exponent(of: $0) == dimension[$0] })
+        else { return false }
         if self == .planeAngle || self == .phaseAngle {
             return expression.angular == (1, 0)
         }
