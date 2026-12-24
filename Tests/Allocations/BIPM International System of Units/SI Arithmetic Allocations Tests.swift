@@ -132,6 +132,14 @@
         }
 
         @Test
+        func `a definition unit holds one dictionary of Rational powers`() {
+            let definition = BIPM.InternationalSystemOfUnits.Base.time.definition
+            Self.record("BIPM.InternationalSystemOfUnits.Definition.unit", expected: 1) {
+                Benchmark.consume(definition.unit)
+            }
+        }
+
+        @Test
         func `a raised unit holds one dictionary of Rational powers`() {
             Self.record("BIPM.InternationalSystemOfUnits.Unit.raised(to: Rational)", expected: 1) {
                 Benchmark.consume(Self.metre.raised(to: Self.square))

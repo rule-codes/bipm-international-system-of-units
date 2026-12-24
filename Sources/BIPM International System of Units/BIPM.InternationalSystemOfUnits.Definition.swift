@@ -25,8 +25,18 @@ extension BIPM.InternationalSystemOfUnits.Definition {
     }
 
     public var unit: BIPM.InternationalSystemOfUnits.Unit {
-        constants.reduce(BIPM.InternationalSystemOfUnits.Unit.Name.steradian.expression.raised(to: steradianExponent)) {
-            $0 * $1.key.unit.raised(to: $1.value)
+        var factors: [BIPM.InternationalSystemOfUnits.Unit.Factor: Rational] = [:]
+        factors.reserveCapacity(2 * constants.count + 1)
+        if steradianExponent != 0 {
+            for (factor, power) in BIPM.InternationalSystemOfUnits.Unit.Name.steradian.expression.factors {
+                factors[factor] = power * Rational(steradianExponent)
+            }
         }
+        for (constant, exponent) in constants {
+            for (factor, power) in constant.unit.factors {
+                factors[factor, default: 0] += power * Rational(exponent)
+            }
+        }
+        return BIPM.InternationalSystemOfUnits.Unit(factors: factors)
     }
 }

@@ -6,7 +6,7 @@ extension BIPM.InternationalSystemOfUnits {
         public let factors: [Factor: Rational]
 
         internal init(factors: [Factor: Rational]) {
-            self.factors = factors.filter { $0.value != 0 }
+            self.factors = factors.values.contains(0) ? factors.filter { $0.value != 0 } : factors
         }
         public init(_ unit: BIPM.InternationalSystemOfUnits.Unit.Name) { self = Self.named[unit] }
         public init(_ unit: Brochure.Unit) { self = Self.brochure[unit] }

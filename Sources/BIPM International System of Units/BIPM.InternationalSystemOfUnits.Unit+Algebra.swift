@@ -8,7 +8,7 @@ extension BIPM.InternationalSystemOfUnits.Unit {
     }
     public static func / (lhs: Self, rhs: Self) -> Self { lhs * rhs.raised(to: -1) }
     public func raised(to power: some BinaryInteger) -> Self { raised(to: Rational(power)) }
-    public func raised(to power: Rational) -> Self { Self(factors: factors.mapValues { $0 * power }) }
+    public func raised(to power: Rational) -> Self { factors.isEmpty ? self : Self(factors: factors.mapValues { $0 * power }) }
 
     public func prefixed(_ prefix: BIPM.InternationalSystemOfUnits.Prefix) throws(BIPM.InternationalSystemOfUnits.Error) -> Self {
         guard factors.count == 1, let (factor, power) = factors.first,
