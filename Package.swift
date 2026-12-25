@@ -7,7 +7,7 @@ let package = Package(
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [.library(name: "BIPM International System of Units", targets: ["BIPM International System of Units"])],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/bipm", branch: "main"),
+        .package(url: "https://github.com/rule-codes/bipm-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/rational", branch: "main"),
         .package(url: "https://github.com/rule-codes/radical", branch: "main"),
     ],
@@ -15,7 +15,7 @@ let package = Package(
         .target(
             name: "BIPM International System of Units",
             dependencies: [
-                .product(name: "BIPM", package: "bipm"),
+                .product(name: "BIPM", package: "bipm-publications"),
                 .product(name: "Radical", package: "radical"),
                 .product(name: "Rational", package: "rational"),
             ]
